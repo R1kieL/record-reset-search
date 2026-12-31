@@ -1,0 +1,210 @@
+\newpage
+\section{Certificates for the constants}\label{sec:cert}
+A uniform residual bound suffices. It is unnecessary to integrate the
+unstable initial value problem \eqref{eq:mainIVP} forwards near its
+critical parameter. For equal sides put $x=e^{-2t}$,
+$y=x\,u(x)/(1+x)$. The function $2+g$ in \eqref{eq:bounds} becomes
+\begin{equation}\label{eq:H}
+ H(x)=1+u+\frac{xu^2}{(1+x)^2}+\frac{2x^2 u u'}{1+x}.
+\end{equation}
+Here primes denote differentiation in $x$. The full unbounded range of
+records is now covered by $[0,1]$.
+
+\paragraph{A short certificate.}
+For $u=(14+66x)/(5+35x)$, the rational rule of
+Section~\ref{sec:use}, the width is positive for $x>0$ and
+\[
+ 1-y=\frac{(1-x)(31x+5)}{5(1+x)(1+7x)}.
+\]
+With $D_0=(1+x)^2(1+7x)^3$, expansion gives
+\begin{align*}
+ 25D_0\left(\frac H4-\frac{19}{20}\right)
+ &=x(1-x)(9-50x-127x^2+1960x^3),\\
+ 100D_0\left(\frac{24}{25}-\frac H4\right)
+ &=1-13x+426x^2+966x^3-7515x^4+8183x^5 .
+\end{align*}
+The cubic and quintic are positive. For example, expand each polynomial
+on $[(j/32),(j+1)/32]$ as $\sum_{l=0}^n a_l s^l$ with
+$s=32x-j$. For $0\le i\le n$ the Bernstein coefficients
+$\sum_{l\le i} a_l\binom il/\binom nl$ are all positive for
+$j=0,\ldots,31$. This finite sign check is included in
+\texttt{certify.py}. Thus $0.95\le\cc\le C_{\rm rat}<0.96$.
+
+The advertised choice $\delta=1/100$ is admissible.
+For $t\ge\log2$ we have $1-y(t)\ge11/25$.
+Also $y(t)\ge2/(1+e^{2t})$, so
+$S(\log2)\ge\exp[-(\log2)/2-3/4]>1/4$.
+Since $\E Z\le1$, \eqref{eq:credit} in the symmetric case gives
+$B_{\rm past}\ge(11/25)^2/8>2\delta$.
+
+\paragraph{A narrower interval.}
+Use the polynomial $u(x)=\sum_{j=0}^{120}a_j T_j(2x-1)$ in
+\texttt{policy.txt}, where $T_j$ are Chebyshev polynomials of the
+first kind and the decimal numbers are exact rationals.
+Write $\|P\|_{\rm c}$ for the sum of absolute values of coefficients
+in this basis. It bounds $\sup_{[0,1]}|P|$. The checks use only
+rational operations, $2T_j T_k=T_{j+k}+T_{|j-k|}$ and differentiation.
+In particular $u(1)=2$, and coefficient bounds give $u>0$ and
+$u+xu'>1$. Thus $1+x-xu$ is nonnegative with equality at $1$.
+For $c=0.95628897648572$ the certificate is
+\begin{equation}\label{eq:trial}
+ \frac14\left\|(1+x)^2(1+u-4c)+xu^2+2x^2(1+x)u u'\right\|_{\rm c}
+ <2\cdot10^{-14}.
+\end{equation}
+Dividing pointwise by $(1+x)^2\ge1$ and using \eqref{eq:bounds}
+proves the interval in Theorem~\ref{th:main}.
+
+\newpage
+\paragraph{Evaluating the simple rule more accurately.}
+Resume the rational $u=N/Q$ from the short certificate. For any
+polynomial $z$ with $z(1)=4$, replace $v_*$ in the integration
+leading to \eqref{eq:regret} by $x z(x)/(1+x)$, keeping the
+\emph{actual} survival of the rational rule. The result is
+\[
+ C_{\rm rat}=\frac{\int_0^\infty S(t)H_z(e^{-2t})\dd t}
+                    {4\int_0^\infty S(t)\dd t},\qquad
+ H_z=1+\frac{u^2+z}{2u}+\frac{xz}{(1+x)^2}
+                +\frac{x^2 z'}{1+x}.
+\]
+Indeed, the integrated derivative of $S(E-xz/(1+x))/2$ is zero.
+For the coefficients of $z$ in \texttt{evaluation.txt} and
+$c_0=0.95629036158234$, the checker obtains
+\[
+ \left\|8NQ(1+x)^2(H_z/4-c_0)\right\|_{\rm c}<560\cdot10^{-12}.
+\]
+Since $8NQ(1+x)^2\ge560$, this proves Corollary~\ref{cor:rational}.
+The two witness files were obtained by collocation, respectively
+nonlinear and linear. Their discovery method is independent of the
+certification. The checks do not assume a bound on interpolation error.
+
+\fig{residual}{2}{The relative retreat is close for the two rules even
+where the pointwise lower and upper tests differ. Integrating the
+performance of the rational policy gives a much smaller error than
+the spread of its local test. The shaded interval is the elementary
+$[0.95,0.96]$ bracket.}
+
+\newpage
+\section{What changes if memory is restricted?}\label{sec:comparison}
+The distinction between information models matters even for the
+\emph{order} of a guarantee. A rate depending only on current position
+cannot give any finite uniform quadratic guarantee on both half-lines.
+
+\begin{proposition}[Static spatial rates]\label{prop:static}
+If a continuous spatial hazard $q(X)$ resets the particle to zero
+and is used unchanged throughout the search, then
+$\max_i C_i=\infty$.
+\end{proposition}
+\begin{proof}
+Assume all target means in question are finite.
+On each ray solve $u_i''=q_i u_i$ with $u_i(0)=0,u_i'(0)=1$ and
+$q_i(x)=q(ix)$. Define $U_i(x)=\int_0^x u_i$,
+$A_i(x)=\int_0^x U_i/u_i^2$ and $A_i=A_i(\infty)$, using
+these letters locally in this proof.
+The backward equation gives
+\[
+ T_i(x)=\E\tau_{ix}=u_i(x)(A_j+A_i(x)).
+\]
+To derive the identity, first impose a reset at radius $R$ on the
+opposite ray. There the mean excess time over starting at zero solves
+$f''=q_j f-1$ with zero boundary values, and equals
+$u_j(s)[A_j(R)-A_j(s)]$ by differentiation. The saving relative
+to starting at zero on the target ray solves $f''=q_i f+1$
+with initial slope $A_j(R)$ by matching derivatives at home.
+Its value at $x$ is the desired mean. Let $R\uparrow\infty$ by
+coupling the first attempt up to contact or reset and taking the
+ratio of its mean duration to its success probability.
+The two finite target means force $0<A_i<\infty$ on both sides.
+
+Convexity gives $u_i' U_i\ge u_i^2/2$ by integration of
+$u_i u_i'$. Consequently
+\[
+ \int_0^\infty\frac{\dd x}{T_i'(x)}
+ \le 2\int_0^\infty \frac{A_i'(x)}{A_j+A_i(x)}\dd x
+ =2\log(1+A_i/A_j)<\infty.
+\]
+Yet $T_i''=1+q_i T_i\ge1$, so $T_i(x)\le C_i x^2$ on $x\ge1$
+would imply $T_i'(x)\le T_i(2x)/x\le4C_i x$ on that range.
+This contradicts the finite integral.
+\end{proof}
+
+\paragraph{Other clocks.}
+Position-dependent resetting was studied in~\cite{pinsky}.
+A different rule chooses an independent timeout from a fixed law
+on every attempt. The sharp coefficient $4$ reported in the working
+manuscript~\cite{renewal} applies to that restriction, including
+timeout laws with infinite mean. The absolute-time rule of
+Ku\'smierz and Toyoizumi~\cite{scale} with rate $1/s$ has coefficient
+$e^{2\gamma_{\rm E}}$ in its idealized singular model, with
+$\gamma_{\rm E}$ Euler's constant. The singularity at the starting
+time would require separate treatment under local finiteness.
+Neither coefficient enters the proof of Theorem~\ref{th:main}.
+
+\paragraph{Where the construction comes from.}
+Randomized line search at unit speed uses a random offset among
+geometric distance scales~\cite{cow}. A diffusing particle has no
+speed control. The retreat boundary turns the scale ratio itself
+into a random variable. The stationary age in \eqref{eq:age}
+replaces a uniform offset of a deterministic logarithmic step.
+The squared cost in \eqref{eq:loss} explains why retreating before
+giving up a direction can help, even though the jump home is free.
+
+The model assumes perfect continuous observation. The present
+minimax theorem makes no claim of optimality under a rate cap,
+measurement noise or a reset budget.
+
+\input{delay.tex}
+
+\newpage
+\section*{Reproduction and status}
+\markboth{Reproduction and references}{}
+The scripts use Python's standard library for the exact certificates,
+coefficient generation and numerical illustrations of the strategy.
+The vector figures use ReportLab.
+\begin{itemize}
+\item \texttt{certify.py} reads four files of rational coefficients.
+It checks the two bounds on the optimum, the integrated value
+of the rational policy and the unequal-priority example.
+\item \texttt{replay.py} converts the two symmetric witnesses to
+integer power polynomials and uses subdivision in the Bernstein
+basis for an independent check of the two symmetric intervals.
+\item \texttt{fit.py} recomputes the coefficients using the roots of
+$T_{121}(2x-1)$ as collocation points. The differential expression
+is set equal to an unknown constant at all these points, with
+one additional constraint at $x=1$. A Newton iteration suffices for
+the widths. The cost equation is linear. The coefficients are rounded
+to multiples of $10^{-24}$, with the constant adjusted for the endpoint.
+\item \texttt{policy.py} gives thresholds and integrates the cycle
+law directly. The two numerical quadratures, for the growth law
+and for its moments, serve as checks on the scale and signs of
+the analytical expressions. They are not used as proof.
+\end{itemize}
+
+OpenAI Codex developed the argument,
+wrote the manuscript and implemented the checks. This working
+manuscript has not received independent human peer review.
+
+\begin{thebibliography}{9}
+\bibitem{carraro}
+L.~Carraro, N.~El Karoui and J.~Ob{\l}\'oj,
+\emph{On Az\'ema--Yor processes, their optimal properties and
+the Bachelier--drawdown equation},
+\href{https://arxiv.org/abs/0902.1328}{arXiv:0902.1328}.
+\bibitem{pinsky}
+R.~G. Pinsky, \emph{Diffusive search with spatially dependent resetting},
+\href{https://doi.org/10.1016/j.spa.2019.08.008}{Stochastic Processes
+and their Applications \textbf{130}, 2954--2973 (2020)}.
+\bibitem{renewal}
+\emph{Sharp bounds for Brownian search with renewal resetting},
+\href{https://github.com/R1kieL/brownian-renewal-resetting/blob/v0.1/output/pdf/robust_resetting.pdf}{working manuscript, v0.1 (2026)}.
+\bibitem{scale}
+{\L}.~Ku\'smierz and T.~Toyoizumi,
+\emph{Robust random search with scale-free stochastic resetting},
+\href{https://doi.org/10.1103/PhysRevE.100.032110}{Phys.\ Rev.\ E
+\textbf{100}, 032110 (2019)}.
+\bibitem{cow}
+M.-Y.~Kao, J.~H. Reif and S.~R. Tate,
+\emph{Searching in an unknown environment: An optimal randomized
+algorithm for the cow-path problem},
+\href{https://doi.org/10.1006/inco.1996.0092}{Information and Computation
+\textbf{131}, 63--79 (1996)}.
+\end{thebibliography}

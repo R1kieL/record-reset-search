@@ -1,0 +1,16 @@
+# What needs checking?
+
+The searcher controls only reset times. Free Brownian motion has variance 2Dt. All controls are nonanticipating. The target-free coupling, used to integrate over distances, presumes the only signal from the target is contact. Neither an absolute clock with infinitely many interventions at zero nor reflection is silently included in the admissible class.
+
+1. [Universal lower bound](paper/proof.tex). The threshold depends on the leading normalized record. The two record measures live on distinct extremes. At ties their difference gives no mass, and mutual singularity then excludes either record increasing on the tie set. Positive-part squares eliminate a possible local-time correction. Localization uses nonnegativity of the potential. The far end of the distance integral is controlled by the means of both endpoint hitting times.
+2. [Realization](paper/proof.tex). The log interval containing the cut is length-biased. Given its age, the first exploration starts at the cut, so a Brownian drawdown generates the conditional residual law. All earlier intervals contribute to the stationary accounting but are absent on the actual path. Their expected squared reset distance covers a summable sequence of ordinary, wrong-direction approach costs. This saving is important for exact attainment.
+3. [Critical parameter and tradeoff](paper/balance.tex). The initial value problem is unstable under forward shooting. A finite zero and a strict upward crossing are disjoint open possibilities. The separating solution is unique. The expectation-of-a-square identity controls dependence on the directional weights and supplies a second way of reading the optimum.
+4. [Numerical constants](paper/checks.tex). The high-degree polynomial is only a trial policy. Its differential residual brackets the minimax problem from above and below, regardless of how close its graph is to the critical trajectory. A second polynomial evaluates the simple rational policy using a linear identity. The two scaled directional policies use separate residual bounds.
+5. [Intervention cost](paper/delay.tex). A positive time cost makes the shrinking sequence of approach thresholds unattractive. The separate fixed cutoff at the square root of twice diffusivity times delay has small-delay excess bounded linearly. This result assumes the particle stays still during a reset. Feedback delay and observation error would require other analyses.
+
+## Numerical evidence
+
+- The coefficient checks in [certify.py](certify.py) use exact Chebyshev products, a uniform coefficient bound and small-degree Bernstein polynomials. They test the full continuous domain.
+- The independent sign check in [replay.py](replay.py) uses integer monomials and de Casteljau subdivision. It deliberately fails a bad sign claim.
+- Direct [cycle integration](policy.py) of the rational boundary gives mean log gain about 0.56700880 and startup credit about 0.21772236 in units with minimum distance one. The main inequality does not require those numerical values.
+- The mathematical lower and upper proofs require review in their own right. No script proves the stochastic calculus or the coupling. All checks are internal to this project.

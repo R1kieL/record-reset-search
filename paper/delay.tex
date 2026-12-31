@@ -1,0 +1,55 @@
+\newpage
+\section{A nonzero delay per reset}\label{sec:delay}
+Suppose every reset now includes a deterministic interval of duration
+$\tau_0$ with no motion. The dimensionless delay is
+$\theta=D\tau_0/L^2$. Keep the same record boundary and stationary
+initialization for equal sides, and write $\ell_0=\E Z$,
+$R=e^Z$, $B=B_{\rm past}$ and
+\[
+ K=1+\frac{1+\E R}{2\ell_0}.
+\]
+The next bound avoids exponentially shrinking wrong-side thresholds.
+
+\begin{proposition}[Delay overhead]\label{prop:delay}
+For $0<\theta<1/2$ use the same wrong-side cutoff
+$\eps=\sqrt{2\theta}$ at every stage in the scaled problem.
+The worst directional coefficient of this policy is at most
+\begin{equation}\label{eq:delay}
+ C_y+\frac{9 K^2}{4 B}\,\theta,
+\end{equation}
+where $C_y$ is the zero-delay coefficient in \eqref{eq:bounds}.
+At either sign the coefficient tends to $C_y$ as distance tends
+to infinity. In particular the optimal common coefficient at delay
+$\theta$ lies between $\cc$ and $\cc+O(\theta)$.
+\end{proposition}
+\begin{proof}
+In twice the mean time the wrong-side resets during a reach to
+$M$ contribute at most $M\eps+2\theta M/\eps=2M\eps$.
+The retreat of the stage adds at most $2\theta=\eps^2$ in delay.
+Since each actual destination satisfies $M\ge1$, the total extra
+charge relative to counting only retreat squares is at most
+$3\eps$ times the expected sum of destinations attempted.
+
+To bound this sum, include the first destination one. Each later
+destination is the record at a preceding charged retreat. For a
+target at $ix$, count all such records in the stationary sequence.
+A type $i$ interval contributes $mR$ when $mR<x$, and the other
+type contributes $mR$ when $m<x$. Integrating as in
+\eqref{eq:allcost} bounds the expected sum by
+$1+x(1+\E R)/(2\ell_0)\le Kx$. The charge omitted at initialization
+is still $B$. Thus in scaled units,
+\[
+ 2 C_y x^2-B\le 2\E\tau_{ix}
+ \le 2 C_y x^2-B+3\eps Kx .
+\]
+The ratio limit follows. Maximizing the correction
+$-B/(2x^2)+3\eps K/(2x)$ over positive $x$ proves
+\eqref{eq:delay}. A policy without physical delays can run the same
+decisions on a clock with virtual pauses and skip the idle times.
+Thus adding a delay cannot lower the optimum.
+\end{proof}
+
+In physical units the cutoff is $\sqrt{2D\tau_0}$. The asymptotic
+constant remains sharp under this implementation with the critical
+width. The estimate does not determine the exact finite-delay minimax
+value or a sharp coefficient of $\theta$.

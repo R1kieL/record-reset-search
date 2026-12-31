@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+type: software
+title: "When to turn back (verification and illustration software)"
+message: >-
+  This record identifies the software maintained by R1kieL.
+  Use CITATION.bib for title-first references to the unsigned manuscripts.
+authors:
+  - name: R1kieL
+    website: "https://github.com/R1kieL"
+version: "0.1"
+date-released: "2027-01-01"
+repository-code: "https://github.com/R1kieL/record-reset-search"
+url: "https://github.com/R1kieL/record-reset-search/tree/v0.1"
+license: MIT
+keywords:
+  - "brownian motion"
+  - "optimal stopping"
+  - "stochastic resetting"
+  - "first passage time"
+  - "renewal theory"
+  - "applied probability"
+abstract: >-
+  Brownian search with memory. An optimal stopping rule for an unknown target, sharp worst-case bounds and a replayable experiment.
+  OpenAI Codex contributed to the analysis, software and tests.

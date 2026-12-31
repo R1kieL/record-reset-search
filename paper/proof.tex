@@ -1,0 +1,306 @@
+\newpage
+\section{A lower bound for every policy}\label{sec:lower}
+The two sides need not carry the same priority. Fix positive weights
+$w_+,w_-$, set $w=w_++w_-$, and introduce lengths $d_i>0$.
+Only the ratio of the lengths will matter. On each side let
+\[
+ \kappa_i=\frac{w_jd_i^2}{w_id_j^2},\qquad
+ E_i(t)=1+\kappa_i e^{2t}.
+\]
+Choose trial widths $y_i\in C^1([0,\infty))$ with $y_i(0)=1$ and
+$0<y_i(t)\le 1$. The central quantity is
+\begin{equation}\label{eq:g}
+ g_i(t)=E_i(t)y_i(t)-\tfrac12(E_i(t)y_i(t)^2)'-1 .
+\end{equation}
+It captures both the gain from setting a record and the risk of
+losing ground while attempting to improve it.
+
+\begin{proposition}[Universal bound]\label{prop:lower}
+Suppose $\lambda\ge0$ and $w_i g_i(t)\ge\lambda$ for both sides
+and every $t\ge0$. For every admissible policy,
+\begin{equation}\label{eq:lower}
+ w_+ C_+ + w_- C_-\ \ge\ (w+\lambda)/2 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Assume the two constants are finite. On a target-free trajectory,
+write $m_i$ for the largest distance visited on side $i$, divided by
+$d_i$, with initial floor $m_0=\max_i d_i^{-1}$. These records include
+pre-jump positions. Put
+\[
+ W=\sum_i\frac{w_i}{(d_i m_i)^2}.
+\]
+If $m_i\ge m_j$, call $i$ the leading side and set
+$t=\log(m_i/m_j)$, $c_i=d_i m_i[1-y_i(t)]$, $c_j=0$.
+Both thresholds are zero at a tie. Define
+\begin{equation}\label{eq:potential}
+ G=\sum_i w_i\log(m_i/m_0)
+   +\lambda\log\frac{\max(m_+,m_-)}{m_0}
+   +\frac{W}{2}\left[(X-c_+)_+^2+(-X-c_-)_+^2\right] .
+\end{equation}
+This function starts at zero and is nonnegative. At any reset $G$
+can only decrease. For fixed records its second derivative in position
+is bounded above by $W$ away from the two thresholds. The first
+derivative is continuous at each threshold, so It\^o's formula
+introduces no local time term there.
+
+When a lagging record $m_j$ increases, the particle is at distance
+$d_j m_j$ on side $j$. At fixed position the derivative of $G$ with
+respect to $\log m_j$ is $w_j-w_j=0$. When a leading record increases,
+write $b=d_i m_i$ and note $Wb^2=w_i E_i(t)$. The corresponding
+derivative at distance $b$ equals
+\begin{align*}
+ w_i+\lambda-w_i y_i^2-W b^2 y_i(1-y_i-y_i')
+ &=\lambda-w_i g_i(t)\ \le 0 .
+\end{align*}
+These are all the record terms. The records are continuous and have
+locally bounded variation. Their increment measures are mutually
+singular because one can advance only at a positive extreme and the
+other only at a negative extreme. Neither assigns mass to ties.
+Indeed the differential of a continuous function of bounded variation
+vanishes on any level set, applied here to $m_+-m_-$. For a direct
+argument integrate continuous tent functions supported near zero
+against its differential and use their primitives. Mutual singularity
+then gives the assertion for each measure. Thus the locally Lipschitz
+dependence on the records across a tie causes no extra term.
+Equivalently one can apply the positive-part square formula to the
+two semimartingales $X-c_+$ and $-X-c_-$.
+
+Let $T_R$ be the time of covering both points $i d_i m_0 R$, $R>1$.
+Localize the Brownian integral in the formula for $G$, stop at $T_R$
+and use Fatou's lemma. The result is
+\begin{equation}\label{eq:occupation}
+ (w+\lambda)\log R\le \E G(T_R)\le \E\int_0^{T_R}W\dd s .
+\end{equation}
+The final integral is finite since $W$ is bounded and $\E T_R$ is at most
+the sum of the two endpoint means. To evaluate it, a side whose
+current record is $d_i m_i$ has yet to cover exactly the distances
+beyond that record, up to endpoints of zero integration measure. Hence
+\begin{align*}
+ \E\int_0^{T_R} W\dd s
+ &=\sum_i w_i\int_{d_i m_0}^\infty
+                  \frac{2\E(\tau_{ix}\wedge T_R)}{x^3}\dd x\\
+ &\le 2\log R\sum_i w_i C_i+
+       \left(\sum_i C_i d_i^2\right)\left(\sum_i w_i/d_i^2\right).
+\end{align*}
+In the second line we split each integral at $d_i m_0 R$.
+Divide by $2\log R$ and let $R$ tend to infinity.
+\end{proof}
+
+This argument makes no assumption on the order in which directions
+are explored. The weight $x^{-3}$ is dictated by the quadratic time
+scale. It gives each logarithmic interval the same contribution when
+the mean is proportional to $x^2$.
+
+\subsection{A finite range and the distance floor}
+Two consequences clarify which distances enforce the result. First,
+take $d_i=w_i=1$ and let $C(R)$ be the best common coefficient when
+targets are restricted to $1\le x\le R$. The proof used target means
+only up to $R$. Thus with the critical widths of
+Section~\ref{sec:balance},
+\[
+ \cc\,\frac{\log R}{\log R+1}\le C(R)\le\cc.
+\]
+Even if the searcher knows an upper cutoff, the limiting cost is
+unavoidable. A direct version for the lower bound replaces the last
+term of the proof by $4C(R)$, first using the coefficient of a given
+policy and then taking the infimum.
+
+Second, a strictly positive lower bound on distance is essential.
+For any single locally finite policy let $\zeta$ be its first strictly
+positive reset time, possibly infinite. A reset at zero time has
+no effect. For a positive target $x\downarrow0$ the controlled and
+free paths agree up to $Kx^2$ except on an event of probability at most
+$\Pp(\zeta\le Kx^2)\to0$. Therefore by Brownian scaling, for each $K$,
+\[
+ \liminf_{x\downarrow0}\E\tau_x/x^2
+ \ \ge\ \E(\tau_1^{\rm free}\wedge K).
+\]
+The right side diverges as $K\to\infty$. This also holds on the
+negative side. The result is compatible with a scale-free law having
+infinitely many interventions near the initial time, outside the policy
+class considered here.
+
+\newpage
+\section{Alternating searches and the price of a reset}\label{sec:cycles}
+We now construct an admissible policy from two trial widths.
+In this section assume additionally that $y_i(t)=O(e^{-2t})$ as
+$t\to\infty$ and that $g_i$ is bounded. Define a positive random
+variable $Z_i$ by
+\begin{equation}\label{eq:surv}
+ S_i(t)=\Pp(Z_i>t)=\exp\left(-\int_0^t\frac{\dd u}{y_i(u)}\right),
+ \qquad \ell_i=\E Z_i,\qquad \ell=\ell_++\ell_- .
+\end{equation}
+All exponential moments of $Z_i$ are finite. The symbol $S$ in
+\eqref{eq:simplest} comes from integrating this hazard for
+\eqref{eq:rational}.
+
+\subsection{The law of a new record}
+Suppose a stage on side $i$ starts its exploration at distance $d_i m$.
+For running record $b$, return home when the distance falls to
+\[
+ c(b)=b\left[1-y_i\left(\log\frac{b}{d_i m}\right)\right].
+\]
+The final record is distributed as $d_i m e^{Z_i}$. To see this,
+start at a record $b$ and ask for the chance of reaching $b+\Delta$
+before the retreat. Bounding the moving lower barrier by its minimum
+and maximum on $[b,b+\Delta]$ sandwiches this probability between
+the corresponding two Brownian exit probabilities
+$(b-c)/(b+\Delta-c)$. On compact intervals the width has a positive
+minimum. Multiplying along a partition and passing to logarithms
+therefore gives survival to $b'$ equal to
+\[
+ \exp\left(-\int_{d_i m}^{b'}\frac{\dd b}{b-c(b)}\right).
+\]
+This is \eqref{eq:surv}. The same argument starting at record
+$d_i m e^a$ gives the conditional law of $Z_i$ given $Z_i>a$.
+The stopping rule belongs to the class of drawdown boundaries familiar
+from the Az\'ema--Yor construction~\cite{carraro}. No independent
+sample of the eventual maximum is supplied to the particle.
+
+At the end of a stage put $m'=m e^{Z_i}$, switch to $j$, reach
+$d_j m'$ from home, and start the next exploration there.
+Subsequent log increments are independent, alternating between
+the two laws in \eqref{eq:surv}, by the strong Markov property.
+The approach to the new point will be implemented by ordinary
+resets below.
+
+\subsection{Where to start in a sequence of stages}
+Use a stationary alternating renewal process on the axis of
+\emph{logarithmic scale}. Each interval has a direction $i$, a
+left endpoint $\log m$ and a length $Z_i$. Write
+$m_*=\min_i d_i^{-1}$. Cut the sequence at $\log m_*$. The interval
+containing the cut has type $i$ and age $A$ with joint law
+\begin{equation}\label{eq:age}
+ \Pp(i,A\in\dd a)=S_i(a)\dd a/\ell .
+\end{equation}
+Its length conditional on $(i,A)$ has the law of $Z_i$ given
+$Z_i>A$. We can therefore start in this interval by reaching
+$M=d_i m_*$ and using the virtual scale $m=m_*e^{-A}$ for the first
+exploration. Both distances at the cut are at most one. After the
+first retreat the construction uses the ordinary switching rule.
+It does not have to simulate any preceding intervals.
+
+Here are the precise averaging formulas used below. For each type $i$
+and nonnegative test function $f$,
+\begin{equation}\label{eq:campbell}
+ \E\sum_{\text{type }i} f(m,Z)=
+ \frac1\ell\int_0^\infty \E f(m,Z_i)\,\frac{\dd m}{m},
+\end{equation}
+where the sum includes the entire two-sided sequence. One proof starts
+with a doubly infinite sequence of independent pairs of lengths $(Z_+,Z_-)$,
+anchored at a pair boundary. Bias the pair containing the cut by its
+total length, then put the cut uniformly in that pair. The expectation
+of a test function of the shifted configuration is its integral over a
+single pair divided by $\ell$ and averaged in the original law.
+Integrating separately over the two intervals gives \eqref{eq:age}.
+When summing over tested intervals one may re-index the independent
+pairs to put each tested pair at zero. The shifted integration ranges
+then tile the whole real axis. This proves \eqref{eq:campbell} by
+Tonelli's theorem, including the second type whose starting position
+within its pair is a translation. The construction also proves that
+the subsequent intervals have the required independent laws.
+
+\subsection{The sum of squared distances}\label{sec:usecost}
+For a given target, the time calculation reduces to the expected
+sum of squared pre-reset distances. More precisely, in our units
+\begin{equation}\label{eq:loss}
+ 2\E\tau_{ix}=x^2+\E\sum_{\text{resets before contact}} X_{s-}^2 .
+\end{equation}
+For the policy here the identity follows by applying the Brownian
+square martingale on each leg. During a reach attempt the interval
+is bounded. During an exploration the maximum before the stopping
+time is square integrable by \eqref{eq:surv}, also conditional on
+the first age. Stop each leg first at a deterministic horizon and
+pass to the limit by domination for the endpoint square and monotone
+convergence for time. The resulting equalities telescope within a
+stage at the point where the exploration begins. Summing over stages
+uses nonnegative terms for time, failed endpoints and the contact
+square. Every point is reached almost surely since the successive
+products of the growth factors diverge. The finite expectation
+bounds below then give \eqref{eq:loss} without any prior assumption
+on the total time.
+
+To reach $M$ from home at stage $n$, use
+$\eps_n=\min(1/2,\delta 2^{-n}/M)$ as in Section~\ref{sec:use}.
+Every attempt succeeds with probability $\eps_n/(M+\eps_n)$.
+The expected sum of squares at failed attempts is $M\eps_n$.
+An earlier contact can only reduce this charge. Over all stages the
+charge is at most $2\delta$. Every stage uses finitely many resets
+almost surely. Infinitely many stages would entail unbounded
+excursions. This is impossible on a compact time interval because
+the driving Brownian path is bounded there and each new leg starts
+at home. This proves local finiteness.
+
+\newpage
+\paragraph{The contribution of the retreats.}
+In a type $i$ interval write $U_i=1-y_i(Z_i)$,
+$A_i=\E U_i^2$ and $B_i=\E e^{2Z_i}U_i^2$.
+A retreat contributes the square $(d_i m e^{Z_i}U_i)^2$.
+For target $ix$, the retreat in this interval is charged exactly
+when $d_i m e^{Z_i}<x$. A retreat in a type $j$ interval is charged
+exactly when $d_i m<x$, since the preceding type $i$ record was
+$d_i m$. For the first interval this preceding record is virtual
+and is at most one, so the same test applies. Endpoint coincidences
+in the random records have probability zero. A target at the first
+destination itself is found during the reach step.
+
+Applying \eqref{eq:campbell} to these two tests gives the total
+expected charge in the full stationary sequence,
+\begin{align}
+ &\frac1\ell\E\int_0^{x/(d_i e^{Z_i})}
+       (d_i m e^{Z_i} U_i)^2\frac{\dd m}{m}
+ +\frac1\ell\E\int_0^{x/d_i}
+       (d_j m e^{Z_j} U_j)^2\frac{\dd m}{m}\notag\\
+ &\hspace{32mm}=\frac{x^2}{2\ell}\left[A_i+(d_j/d_i)^2 B_j\right].
+ \label{eq:allcost}
+\end{align}
+The actual path omits all intervals ending before the cut.
+Both record distances in that virtual part of the comparison
+sequence are at most one. Each omitted retreat therefore satisfies
+the corresponding charging test at any $x\ge1$, almost surely.
+Using $m e^{Z_i}<m_*$ in \eqref{eq:campbell}, their expected
+charge is
+\begin{equation}\label{eq:credit}
+ B_{\rm past}=\frac{m_*^2}{2\ell}\sum_i d_i^2 A_i>0.
+\end{equation}
+Choose $0<2\delta<B_{\rm past}$. This fixed saving covers the
+entire cost of the wrong-side resets, even at the closest targets.
+The ratio for each side approaches its upper bound as $x\to\infty$
+since the omitted charge and the approach charges are bounded
+independently of $x$. We have proved the exact formula
+\begin{equation}\label{eq:directions}
+ \boxed{\quad C_i=\frac12+\frac{A_i+(d_j/d_i)^2 B_j}{4\ell}.\quad}
+\end{equation}
+To dispense with external randomness, first exit a symmetric interval
+of radius $\rho<1$ and reset. Its exit time has a continuous
+distribution, so its probability integral transform supplies a uniform
+variable for \eqref{eq:age}. Future increments are independent.
+The only additional charge is $\rho^2$, which can be chosen below
+$B_{\rm past}-2\delta$.
+
+\paragraph{Why the same expression occurs on both sides of the proof.}
+Differentiate $S_i E_i(1-y_i^2)/2$. Since $E_i'=2(E_i-1)$ and
+$S_i'=-S_i/y_i$, this gives
+\[
+ \left[\frac{S_i E_i(1-y_i^2)}2\right]'
+ =S_i\left[g_i-\frac{E_i(1-y_i)^2}{2y_i}\right].
+\]
+The endpoint terms vanish. In particular,
+$A_i+\kappa_i B_i=2\int_0^\infty S_i g_i\dd t$.
+Equation~\eqref{eq:directions} therefore yields
+\begin{equation}\label{eq:upper}
+ \sum_i w_i C_i=\frac w2+
+ \frac1{2\ell}\sum_i\int_0^\infty S_i(t)\, w_i g_i(t)\dd t.
+\end{equation}
+Thus if $w_i g_i$ is the same constant $\lambda$ on both sides
+and at all record ratios, the policy meets Proposition~\ref{prop:lower}.
+The construction allows trial widths as well. In the symmetric
+case $d_i=w_i=1$ with common $y$, the two constants agree and
+\begin{equation}\label{eq:bounds}
+ \frac{2+\inf g}4\le \cc\le C_y
+ =\frac{\int_0^\infty S(t)[2+g(t)]\dd t}{4\int_0^\infty S(t)\dd t}
+ \le\frac{2+\sup g}4
+\end{equation}
+whenever $\inf g\ge0$.

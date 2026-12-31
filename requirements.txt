@@ -1,0 +1,4 @@
+# Only the two vector figures require external packages.
+reportlab==4.4.9
+pillow==13.0.0
+charset-normalizer==3.5.3

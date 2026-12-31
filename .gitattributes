@@ -1,0 +1,8 @@
+# Keep all published byte streams stable for SHA256SUMS on every platform.
+* -text
+*.pdf binary
+*.ttf binary
+*.png binary
+reading/experiment.html linguist-generated=true
+reading/frontispiece.svg linguist-generated=true
+reading/type/* linguist-vendored=true

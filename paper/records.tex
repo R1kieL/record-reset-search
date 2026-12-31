@@ -1,0 +1,176 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=25mm,right=25mm,top=22mm,bottom=24mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx,microtype,fancyhdr,xcolor}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={How much does memory save in Brownian search?}}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\setlength{\headheight}{15pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\fancyhead[L]{\small\sffamily\color[gray]{.28}\nouppercase{\leftmark}}
+\fancyfoot[L]{\small\sffamily\color[gray]{.28}Brownian search with memory}
+\fancyfoot[R]{\small\sffamily\thepage}
+\fancypagestyle{first}{\fancyhead{}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\cc}{C_\star}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\fig}[3]{\par\smallskip\noindent\begin{minipage}{\linewidth}
+\includegraphics[width=\linewidth]{figures/#1.pdf}\par
+\smallskip{\small\textbf{Figure #2.} #3\par}\end{minipage}\par\medskip}
+\linespread{1.075}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{2.5pt plus 1pt minus 1pt}
+\widowpenalty=9000\clubpenalty=9000\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+{\LARGE\bfseries How much does memory save\\[2pt] in Brownian search?\par}
+\vspace{6pt}
+{\large The minimax cost of resetting at stopping times\par}
+\vspace{7pt}
+{\small\sffamily Working manuscript \quad$\cdot$\quad December 2026\par}
+\end{center}
+
+\begin{abstract}
+A Brownian searcher knows only a lower bound on the distance to a hidden
+point on the line. It observes its own trajectory and can jump home at
+stopping times. We determine the smallest constant $C$ for which a
+single policy guarantees $\E\tau_a\le C a^2/D$ at every allowed target
+$a$, where the variance of free motion is $2Dt$. The constant is
+$0.9562889764857\ldots$. A rule based on retreat from a running record
+attains it using locally finite resets. A simple rational boundary comes
+within $1.4\times10^{-6}$. The lower bound applies to arbitrary
+nonanticipating policies. We also determine the sharp tradeoff between
+the two directional guarantees. The proof couples an optimal stopping
+boundary to a stationary renewal process in logarithmic distance.
+\end{abstract}
+
+\noindent
+Suppose the searcher has checked both sides out to distance one.
+It reaches two on the right without finding the target. Should it give
+up on that side immediately? Under a near-optimal rule it keeps going
+unless it falls back to about $1.113$. If it reaches three first, the
+return threshold moves out to $2.280$. The threshold depends on how
+far the \emph{other} side has been searched.
+
+\fig{retreat}{1}{One outward exploration under the rational rule.
+After the running maximum reaches twice the previous search scale,
+the distance to the origin can fall by about $44\%$ before a reset.
+At five times that scale the allowed retreat is only $10\%$.
+The rule is evaluated continuously during the exploration.}
+
+\newpage
+\section{What the searcher knows}\label{sec:setup}
+Start at $0$. Between interventions the process follows
+$\dd X_s=\sqrt{2D}\dd B_s$ with $D>0$ and standard Brownian motion
+$B$. The searcher observes the entire past of its own motion.
+It has no signal from the target $a$ until contact. It knows
+$|a|\ge L$ for some $L>0$. The target remains in place. A reset at a
+stopping time jumps instantaneously to $0$ and costs no time. Contact
+at the point just before the jump counts as a hit. The jump itself
+does not scan an interval.
+
+A policy can use independent randomization. Reset times are strictly
+increasing and locally finite almost surely. An equivalent description
+runs the policy forever on a target-free trajectory and reads the first
+visit $\tau_a$ to any specified point. This coupling works because every
+observation before contact is identical to the corresponding observation
+on the target-free trajectory. Write $i\in\{+,-\}$ for a direction,
+$j$ for the opposite direction, and $ix$ for its point of radius $x$.
+For a policy $\pi$ define
+\[
+ C_i(\pi)=\sup_{x\ge L}\frac{D\E_\pi\tau_{ix}}{x^2},
+ \qquad \cc=\inf_\pi \max(C_+(\pi),C_-(\pi)).
+\]
+Rescaling space by $L$ and time by $L^2/D$ gives $D=L=1$, used in
+the proofs. All logarithms are natural.
+
+\begin{theorem}[Sharp two-sided guarantee]\label{th:main}
+There is a unique $\eta>0$ for which
+\begin{equation}\label{eq:mainIVP}
+ v'=2\sqrt{(1+e^{2t})v}-2(1+\eta),\qquad v(0)=2
+\end{equation}
+has a positive solution tending to zero as $t\to\infty$. Then
+\[
+ \boxed{\quad\cc=\frac{2+\eta}{4},\qquad
+ 0.95628897648570<\cc<0.95628897648574 .\quad}
+\]
+A single policy attains both directional bounds. It can use the
+Brownian motion itself for all randomization.
+\end{theorem}
+
+For comparison, if the side is known the sharp constant is $1/2$.
+Indeed, $X^2$ increases in expectation at rate two between resets
+and loses a square at each reset. Stopping at contact and localizing
+gives $2\E\tau_x\ge x^2$ by Fatou's lemma. Returning from $-\eps$
+whenever moving towards a positive target yields $\E\tau_x=x(x+\eps)/2$
+by the two-barrier exit formula. The ratio $\cc/(1/2)$ is the worst-case
+factor relative to this informed benchmark.
+
+The next section gives an explicit nearly optimal policy. Sections
+\ref{sec:lower}--\ref{sec:balance} prove the result, including its
+directional extension. Section~\ref{sec:cert} certifies the constants.
+
+\newpage
+\section{A rule that can be used directly}\label{sec:use}
+Use units in which the known minimum distance is one.
+For an outward exploration with scale $m$, let $b$ denote the current
+running record on that side, $t=\log(b/m)$ and $x=e^{-2t}$.
+Return to the origin on the first retreat to $b[1-y(t)]$, where
+\begin{equation}\label{eq:rational}
+ y(t)=\frac{x}{1+x}\left(2+\frac{4(1-x)}{5(1+7x)}\right).
+\end{equation}
+Use the running maximum of distance \emph{in this exploration}.
+The process stays on the selected side until the retreat ends it.
+A fresh exploration ordinarily starts from $b=m$. The following
+initialization ensures a guarantee even at distances close to one.
+
+\paragraph{Initialize once.}
+Choose the initial side by a fair coin toss. Independently draw a
+nonnegative age $A$ with density proportional to the function
+\begin{equation}\label{eq:simplest}
+ S(t)=\exp\!\left[-\frac5{28}(e^{2t}-1)-\frac{35}{66}t\right]
+ \left(\frac{7e^{2t}+33}{40}\right)^{-520/1617}.
+\end{equation}
+Set the first scale $m=e^{-A}$ and first destination $M=1$.
+
+\paragraph{Reach, explore, switch.}
+Number the stages $n=0,1,\ldots$. At each stage do the following.
+\begin{enumerate}
+\item From home try to reach distance $M$ on the selected side.
+Whenever the particle reaches $\eps_n=\min(1/2,\delta 2^{-n}/M)$
+on the wrong side, jump home and keep the same destination and
+threshold. Here $\delta=1/100$ is sufficient.
+\item From $M$ continue on the selected side, starting the record
+at $M$. Apply \eqref{eq:rational} with the current scale $m$.
+When the retreat ends this stage, record the final maximum $b$
+and jump home.
+\item Change sides. Set both $m$ and $M$ to $b$ and increase $n$ by one.
+\end{enumerate}
+Stop immediately on contact in any step. No part of the construction
+requires an inaccessible future maximum. The searcher needs the
+maximum so far, a scale, a side and a stage counter.
+
+\begin{corollary}[Rational policy]\label{cor:rational}
+The policy above has common directional constant $C_{\rm rat}$ with
+\[
+ |C_{\rm rat}-0.95629036158234|<10^{-12}.
+\]
+The exact optimizer uses $y=\sqrt{v/(1+e^{2t})}$ from
+\eqref{eq:mainIVP}, its associated survival \eqref{eq:surv}, and a
+sufficiently small positive $\delta$.
+\end{corollary}
+The small value of $\delta$ is conservative. It can entail many
+interventions. Section~\ref{sec:usecost} gives a larger admissible
+range, and Section~\ref{sec:delay} treats a positive time per reset.
+\input{proof.tex}
+\input{balance.tex}
+\input{checks.tex}
+\end{document}

@@ -1,0 +1,139 @@
+\newpage
+\section{Balancing the two directions}\label{sec:balance}
+It remains to construct widths with constant $w_i g_i$.
+For $\kappa>0$ put $E(t)=1+\kappa e^{2t}$.
+Writing $v=Ey^2$ makes $g=\eta$ equivalent to
+\begin{equation}\label{eq:shoot}
+ v'=2\sqrt{E(t)v}-2(1+\eta),\qquad v(0)=1+\kappa .
+\end{equation}
+
+\begin{lemma}[Critical trajectory]\label{lem:critical}
+There is a unique parameter $\eta=\eta(\kappa)>\kappa$
+for which the solution is positive and tends to zero.
+For this parameter
+\[
+ 0<v(t)<(1+\eta)^2/E(t),\qquad
+ y(t)=\sqrt{v(t)/E(t)}\le1,\qquad y(t)=O(e^{-2t}).
+\]
+The function $\eta(\kappa)$ is continuous and strictly increasing,
+with limits zero and infinity at the two ends of $(0,\infty)$.
+\end{lemma}
+\begin{proof}
+The curve $N(t)=(1+\eta)^2/E(t)$ is strictly decreasing.
+If $v$ meets or exceeds it, the solution thereafter grows.
+This happens at $\eta=\kappa$ and persists for parameters just
+above it by continuous dependence at a later strict crossing.
+For sufficiently large $\eta$ the solution hits zero before time
+one, since while $v$ decreases on $[0,1]$ its derivative is at
+most $2\sqrt{E(1)E(0)}-2(1+\eta)$. A hit at zero also persists
+under a small parameter change. Indeed on a short enlargement
+of the time interval the derivative is uniformly negative for
+all sufficiently small positive $v$. Both alternatives are open
+and disjoint. The connected parameter interval thus contains a
+solution staying strictly between zero and $N$. It exists for all
+time and decreases to zero. For two parameters $\eta_2>\eta_1$
+the difference $v_1-v_2$ starts at zero and grows at rate at least
+$2(\eta_2-\eta_1)$ while both solutions are positive. This proves
+uniqueness. The asserted width bounds follow at once.
+
+To verify the parameter dependence, denote the critical width by
+$y_*$, and take any trial width $y$ as in Section~\ref{sec:cycles},
+with law $Z$ from \eqref{eq:surv}. Integrating the derivative of
+$S(E-v_*)/2$ as before gives an exact difference:
+\begin{equation}\label{eq:regret}
+ \E[E(Z)(1-y(Z))^2]-2\eta(\kappa)\E Z
+ =\E[E(Z)(y(Z)-y_*(Z))^2].
+\end{equation}
+The vanishing boundary terms follow from $v_*(0)=E(0)$ and the
+tail of $S$. For this identity no bound on the derivative of the
+trial width is needed. The infimum of the first expectation divided
+by $2\E Z$ over all positive $C^1$ widths at most one, initially
+one and $O(e^{-2t})$, is therefore $\eta(\kappa)$. These ratios
+are affine in $\kappa$. Their infimum is concave, hence continuous
+in the interior. The minimizer at a larger $\kappa$ has a strictly
+positive slope, which proves strict increase. The limit at infinity
+follows from $\eta>\kappa$. To see the other limit, take a trial
+width identically one until time $T$, followed by
+$\exp[-(t-T)^2]$. At $\kappa=0$ its ratio is at most
+$e^{-T}/[2(1-e^{-T})]$. Let $\kappa\downarrow0$ first and then
+$T\to\infty$.
+\end{proof}
+
+\begin{theorem}[Directional guarantees]\label{th:trade}
+Let $w_+,w_->0$. There is a unique $\kappa>0$ satisfying
+\[
+ w_+\eta(\kappa)=w_-\eta(1/\kappa)=\lambda .
+\]
+Then
+\begin{equation}\label{eq:trade}
+ \min_{\pi}\big[w_+ C_+(\pi)+w_- C_-(\pi)\big]
+    =\frac{w_++w_-+\lambda}{2}.
+\end{equation}
+The two attained coordinates are given by
+\eqref{eq:directions} using $d_+/d_-=\sqrt{\kappa w_+/w_-}$
+and the critical widths at $\kappa$ and $1/\kappa$.
+\end{theorem}
+
+\begin{proof}
+The two sides of the defining equation vary strictly in opposite
+directions and cover the positive half-line by Lemma~\ref{lem:critical}.
+The resulting scales give $\kappa_+=\kappa$, $\kappa_-=1/\kappa$.
+Each critical width satisfies $w_i g_i=\lambda$. The lower bound
+\eqref{eq:lower} and the construction \eqref{eq:upper} agree.
+\end{proof}
+
+This gives every positive supporting direction of the attainable
+guarantees. More formally, the closure of the set of coordinatewise
+upper bounds on $(C_+,C_-)$ is convex by initial mixing and is upward
+closed. Its separating lower inequalities have nonnegative normals.
+For normals on the axes take limits in \eqref{eq:trade} or use the
+single-direction result. Indeed, as $w_-\downarrow0$ at fixed $w_+$,
+the balancing $\kappa$ tends to zero and so does $\lambda$.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}, apart from the interval]
+With equal unit weights, $\kappa=1$. The average of the directional
+constants is at least $(2+\eta(1))/4$. Both are equal for the constructed
+policy, giving the minimax value and attainment. The small initial
+exit of Section~\ref{sec:usecost} supplies internal randomization.
+\end{proof}
+
+The equality in the worst-case guarantee is a supremum over distances.
+The finite initialization can improve the mean strictly at every
+fixed distance. The sharp lower bound is recovered over progressively
+larger ranges of distances.
+
+\subsection{Giving the positive side higher priority}
+Take $w_+=3.417615401215$, $w_-=1.010029427709$ exactly and set
+$d_+/d_-=\sqrt{w_+/(2w_-)}$. For these \emph{trial} scales the
+values of $\kappa_i$ are $1/2$ and $2$. There is no need to assume
+that these choices solve the balance equation exactly. Two polynomial
+widths give the following results:
+\[
+\begin{array}{lcc}
+\toprule & \text{Positive side} & \text{Negative side}\\
+\midrule
+\kappa_i & 1/2 & 2\\
+\text{Estimated } C_i \text{ for the trial rule} & 0.767166 & 1.304805\\
+\text{Equal-priority reference} & 0.956289 & 0.956289\\
+\bottomrule
+\end{array}
+\]
+The individual estimates are obtained by numerical integration of
+\eqref{eq:directions}. A separate rational certificate gives
+\[
+ 0.889811317437<\min_\pi\frac{w_+ C_++w_- C_-}{w}
+ \ \le\ \frac{w_+ C_+^{\rm trial}+w_- C_-^{\rm trial}}{w}
+ <0.889811317439.
+\]
+To reproduce this interval, put $x=e^{-2t}$ and use
+$y_i=x u_i(x)/(x+\kappa_i)$ with \texttt{half.txt} and
+\texttt{twice.txt} in the basis of the next section. Then
+\[
+ g_i=u_i-1+\frac{\kappa_i x u_i^2}{(x+\kappa_i)^2}
+              +\frac{2x^2 u_i u_i'}{x+\kappa_i}.
+\]
+Bound the polynomial numerator of $g_i-w_j$ by its coefficient
+norm and the denominator below by $\kappa_i^2$. Apply
+\eqref{eq:lower} with the smaller lower bound on $w_i g_i$ and
+\eqref{eq:upper} with the larger upper bound. The code checks the
+width constraints separately.
