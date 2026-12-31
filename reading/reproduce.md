@@ -18,7 +18,7 @@ The [rule on page 3](../output/pdf/records.pdf#page=3) uses the scale $m$ and th
 
 ## Replay one path
 
-Open the [interactive study](experiment.html) offline and select **Rewind**. Path 174 starts to the right with a virtual scale about 0.695. At the first switch its record is 1.80. The next search goes left and uses 1.80 for both its destination distance and its scale. The path is generated without a target. In a real search, first contact ends the experiment.
+Open [path 174](https://r1kiel.github.io/record-reset-search/#start) or select **Rewind** in the [offline copy](experiment.html). Path 174 starts to the right with a virtual scale about 0.695. At the first switch its record is 1.80. The next search goes left and uses 1.80 for both its destination distance and its scale. The path is generated without a target. In a real search, first contact ends the experiment.
 
 The motion has variance $2t$. At each sampled position the program chooses a symmetric interval of half-width $h$ small enough to respect the next wall. It draws an independent fair exit sign and numerically inverts the survival function for the time $T$ to leave that interval,
 

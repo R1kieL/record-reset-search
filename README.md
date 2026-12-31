@@ -4,9 +4,9 @@ You have checked one unit to the left. Your particle reaches two on the right. I
 
 <p align="center"><a href="reading/output/pdf/guide.pdf"><img src="reading/frontispiece.svg" width="495" alt="A stylized path in green with a staircase marking the farthest point reached." /></a></p>
 
-**[Read the 8-page illustrated guide](https://github.com/R1kieL/record-reset-search/blob/v0.1/reading/output/pdf/guide.pdf)** · [Download the path replay](https://github.com/R1kieL/record-reset-search/releases/download/v0.1/experiment.html) · [Recompute the return line](reading/reproduce.md)
+**[Replay a search path online](https://r1kiel.github.io/record-reset-search/)** · [Download offline HTML](https://github.com/R1kieL/record-reset-search/releases/download/v0.1/experiment.html) · [Recompute the return line](reading/reproduce.md)
 
-[Download the complete project (ZIP)](https://github.com/R1kieL/record-reset-search/releases/download/v0.1/record-reset-search-v0.1.zip) · [Guide PDF](https://github.com/R1kieL/record-reset-search/releases/download/v0.1/guide.pdf) · [Release v0.1](https://github.com/R1kieL/record-reset-search/releases/tag/v0.1)
+[8-page illustrated guide](reading/output/pdf/guide.pdf) · [Guide PDF](https://github.com/R1kieL/record-reset-search/releases/download/v0.1/guide.pdf) · [Full project ZIP](https://github.com/R1kieL/record-reset-search/releases/download/v0.1/record-reset-search-v0.1.zip) · [Release v0.1](https://github.com/R1kieL/record-reset-search/releases/tag/v0.1)
 
 Keep going. With the simple rule and scale one, wait for a retreat to **1.113**. If the particle sets a new record first, update the line.
 
@@ -18,7 +18,7 @@ Keep going. With the simple rule and scale one, wait for a retreat to **1.113**.
 
 ## Follow a single path
 
-Open the downloaded HTML file in a browser and rewind path 174. The first scale is about 0.695. At the first switch the particle leaves from about 1.255, yet its next destination is **1.80 to the left**. The previous maximum sets that distance. The replay samples discrete records and places no target. A real search stops at first contact.
+[Rewind path 174](https://r1kiel.github.io/record-reset-search/#start) or [pause at the first switch](https://r1kiel.github.io/record-reset-search/#switch). The first scale is about 0.695. At the first switch the particle leaves from about 1.255, yet its next destination is **1.80 to the left**. The previous maximum sets that distance. The replay samples discrete records and places no target. A real search stops at first contact.
 
 The [complete rule](output/pdf/records.pdf#page=3) includes an initial random scale and repeated short returns on the wrong side. Check its arithmetic with Python 3.12 and the standard library.
 
@@ -46,4 +46,4 @@ An unsigned working paper developed with OpenAI Codex. Independent human peer re
 
 Cite the manuscripts by title. The original papers, guide and figures use CC BY 4.0 with attribution to R1kieL. The code uses MIT. The bundled typefaces retain their [own terms](reading/BUILD.md#type).
 
-The [download checksums](https://github.com/R1kieL/record-reset-search/releases/download/v0.1/SHA256SUMS) cover the release assets. The repository [manifest](SHA256SUMS) covers the files inside the complete ZIP. To rebuild the downloads from a clean checkout, run `python -I -S -B release.py`. The experiment in the project uses relative links. The single-file download links to the same documents at v0.1 on GitHub. Both run offline.
+The [download checksums](https://github.com/R1kieL/record-reset-search/releases/download/v0.1/SHA256SUMS) cover the release assets. The [repository manifest](SHA256SUMS) covers the current checkout. The complete ZIP carries its own manifest. To reproduce those downloads, check out `v0.1` and run `python -I -S -B release.py`. The experiment in the project uses relative links. The single-file download links to the same documents at v0.1 on GitHub. Both run offline.
